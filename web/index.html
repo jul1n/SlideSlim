@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlideSlim — des présentations PowerPoint plus légères</title>
+<meta name="description" content="Compressez vos présentations PowerPoint dans le navigateur : chaque image est redimensionnée pour sa place réelle sur la diapositive. Aucun envoi, l’original reste intact.">
+<meta name="theme-color" content="#151918">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' rx='3' fill='none' stroke='%23247958' stroke-width='3'/%3E%3Cpath d='M11 16h10M16 11v10' stroke='%23247958' stroke-width='3' transform='rotate(45 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/jszip.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#outil">Aller à l’outil</a>
+<header>
+  <a class="brand" href="#">slideslim<span>↘</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="#comment">Comment ça marche</a>
+    <a href="https://github.com/jul1n/SlideSlim" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">POWERPOINT · .PPTX ET .PPTM</p>
+    <h1>Vos idées prennent de la place.<br><em>Vos fichiers, beaucoup moins.</em></h1>
+    <p class="lede">Chaque image est redimensionnée pour la place qu’elle occupe vraiment sur la diapositive. Le traitement se fait dans votre navigateur : <strong>la présentation n’est envoyée nulle part.</strong></p>
+  </section>
+
+  <section id="outil" class="tool" aria-label="Compresser une présentation">
+    <div class="step" id="step-file">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pptx,.pptm,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.ms-powerpoint.presentation.macroEnabled.12">
+        <span class="drop-icon" aria-hidden="true">⬇</span>
+        <span class="drop-title" id="drop-title">Déposez une présentation ici</span>
+        <span class="drop-hint" id="drop-hint">ou cliquez pour choisir un fichier .pptx ou .pptm</span>
+      </label>
+    </div>
+
+    <fieldset class="profiles">
+      <legend>Profil de compression</legend>
+      <label class="profile">
+        <input type="radio" name="profile" value="standard">
+        <span class="p-name">Standard</span>
+        <span class="p-desc">Qualité JPEG élevée, PNG conservés. 150 pixels par pouce selon la taille affichée.</span>
+        <span class="p-meta">Qualité 90</span>
+      </label>
+      <label class="profile">
+        <input type="radio" name="profile" value="fullhd" checked>
+        <span class="p-name">Intermédiaire Full HD <em>conseillé</em></span>
+        <span class="p-desc">Pour projeter en 1080p. Les grands PNG opaques passent en JPEG, les doublons sont fusionnés.</span>
+        <span class="p-meta">1920 × 1080 · qualité 82</span>
+      </label>
+      <label class="profile">
+        <input type="radio" name="profile" value="maximum">
+        <span class="p-name">Maximum HD</span>
+        <span class="p-desc">Le fichier le plus compact, pour une projection en 720p ou un envoi par courriel.</span>
+        <span class="p-meta">1280 × 720 · qualité 72</span>
+      </label>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="primary" id="run" disabled>Créer la copie allégée</button>
+      <p class="quiet" id="status" role="status" aria-live="polite">Choisissez d’abord une présentation.</p>
+    </div>
+    <div class="progress" id="progress" hidden><div class="bar" id="bar"></div></div>
+
+    <div class="result" id="result" hidden tabindex="-1">
+      <div class="result-head">
+        <p class="eyebrow" id="result-eyebrow">TRAITEMENT TERMINÉ</p>
+        <p class="gain" id="gain"></p>
+      </div>
+      <dl class="figures">
+        <div><dt>Avant</dt><dd id="before"></dd></div>
+        <div><dt>Après</dt><dd id="after"></dd></div>
+        <div><dt>Images optimisées</dt><dd id="images"></dd></div>
+        <div><dt>Doublons fusionnés</dt><dd id="duplicates"></dd></div>
+        <div><dt>Dispositions retirées</dt><dd id="layouts"></dd></div>
+      </dl>
+      <ul class="warnings" id="warnings" hidden></ul>
+      <div class="result-actions">
+        <a class="primary" id="download" download>Télécharger la copie</a>
+        <button type="button" class="secondary" id="again">Compresser une autre présentation</button>
+      </div>
+      <p class="quiet">Vérifiez la copie avant de la diffuser : le redimensionnement et la compression JPEG retirent des détails aux images. Votre original n’a pas été modifié.</p>
+    </div>
+  </section>
+
+  <section id="comment" class="how">
+    <p class="eyebrow">COMMENT ÇA MARCHE</p>
+    <h2>Des pixels utiles, là où il en faut.</h2>
+    <div class="how-grid">
+      <div>
+        <h3>La place réelle de chaque image</h3>
+        <p>Sur une diapositive projetée en 1920 × 1080, une photo qui occupe un quart de la largeur n’a besoin que d’environ 480 pixels. SlideSlim tient compte des recadrages et des groupes, garde la plus grande utilisation d’une image réutilisée, et n’agrandit jamais rien.</p>
+      </div>
+      <div>
+        <h3>Ce qui ne bouge pas</h3>
+        <p>Textes, formes, graphiques et tableaux restent natifs. Vidéos, objets incorporés et macros des .pptm sont conservés tels quels. Les images transparentes restent en PNG, les présentations signées sont refusées.</p>
+      </div>
+      <div>
+        <h3>Rien ne quitte votre appareil</h3>
+        <p>La page lit le fichier en mémoire, crée la copie et vous la donne. Aucun serveur ne reçoit la présentation. Si la copie n’est pas plus légère, aucune n’est proposée.</p>
+      </div>
+    </div>
+    <p class="quiet desktop-note">Vous compressez souvent de gros fichiers ? La <a href="https://github.com/jul1n/SlideSlim#démarrer-en-quelques-minutes" target="_blank" rel="noopener">version Windows</a> fait le même travail hors ligne.</p>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="https://cosmics.fr/">cosmics<span>✳</span></a>
+  <p>SlideSlim · traitement 100 % local</p>
+  <a href="https://github.com/jul1n/SlideSlim" target="_blank" rel="noopener">Le code sur GitHub ↗</a>
+</footer>
+</body>
+</html>

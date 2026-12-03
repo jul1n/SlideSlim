@@ -9,6 +9,8 @@ Compressez vos présentations PowerPoint pour les partager et les projeter plus 
 
 **Windows · PowerPoint .pptx / .pptm · Traitement 100 % local · Version 2.2**
 
+**[Essayer dans le navigateur →](https://jul1n.github.io/SlideSlim/)** — même moteur, sans installation, la présentation ne quitte pas votre appareil.
+
 [Démarrer](#démarrer-en-quelques-minutes) · [Voir les résultats](#un-exemple-concret) · [Choisir sa qualité](#trois-profils-pour-trouver-le-bon-équilibre) · [Comprendre le moteur](#des-pixels-utiles-là-où-il-en-faut)
 
 </div>
