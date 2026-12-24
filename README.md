@@ -192,4 +192,4 @@ Aucun binaire ni code décompilé du programme original n’est distribué dans 
 
 ## Licence
 
-Le code est sous [licence MIT](LICENSE). JSZip garde sa propre licence (`web/vendor/jszip-LICENSE.md`).
+Le code est sous [licence MIT](LICENSE). JSZip et Three.js gardent leur propre licence (`web/vendor/`).
