@@ -189,3 +189,7 @@ Aucun binaire ni code décompilé du programme original n’est distribué dans 
 ---
 
 **Un problème ou une idée ?** [Ouvrez une issue](https://github.com/jul1n/SlideSlim/issues) en précisant le profil utilisé, les tailles avant/après et le message affiché. Évitez de joindre une présentation confidentielle.
+
+## Licence
+
+Le code est sous [licence MIT](LICENSE). JSZip et Three.js gardent leur propre licence (`web/vendor/`).
